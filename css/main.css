@@ -2936,6 +2936,11 @@ footer ul li {
 
 /* single post - (_blog.scss) 
  * ------------------------------------------------------------------- */
+/* match the page width used by the newer blogs (--content-w: 1240px) */
+.blog-single > .row {
+    max-width: 1240px;
+}
+
 .blog-single .entry-meta {
     font-family: var(--font-text);
     font-size: 1.5rem;
