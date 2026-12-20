@@ -711,6 +711,55 @@
     @media (prefers-reduced-motion:reduce) {
       *, *::before, *::after { transition: none !important }
     }
+    /* ── burger menu on phones (same as blog.html: links hidden below 700px) ── */
+    .hamburger {
+      display: none; flex-direction: column; justify-content: center; gap: 5px;
+      width: 40px; height: 40px; padding: 8px; background: none; border: none; cursor: pointer
+    }
+
+    .hamburger span {
+      display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px;
+      transition: transform .25s ease, opacity .25s ease
+    }
+
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg) }
+
+    .hamburger.open span:nth-child(2) { opacity: 0 }
+
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) }
+
+    .mobile-menu {
+      position: fixed; top: var(--nav-h); left: 0; right: 0; z-index: 99;
+      display: flex; flex-direction: column; padding: 8px 1.5rem 16px;
+      background: rgba(16, 15, 14, .92);
+      backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--rule); box-shadow: 0 12px 24px rgba(0, 0, 0, .3);
+      transform: translateY(-110%); visibility: hidden;
+      transition: transform .3s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .3s
+    }
+
+    .mobile-menu.open { transform: translateY(0); visibility: visible; transition: transform .3s cubic-bezier(.16, 1, .3, 1) }
+
+    .mobile-menu a {
+      font-size: 15px; font-weight: 600; color: var(--ink-dim); text-decoration: none;
+      padding: 14px 0; border-bottom: 1px solid var(--rule); transition: color .15s
+    }
+
+    .mobile-menu a:last-child { border-bottom: none }
+
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--accent) }
+
+    @media (max-width: 700px) {
+      nav { height: var(--nav-h) }
+
+      .nav-inner { flex-wrap: nowrap; padding-top: 0; padding-bottom: 0 }
+
+      .nav-links { display: none }
+
+      .hamburger { display: flex }
+    }
+
+    @media (min-width: 701px) { .mobile-menu { display: none } }
   </style>
 </head>
 
@@ -729,8 +778,22 @@
         <li><a href="/genai-lab.html">GenAI Lab</a></li>
         <li><a href="/neuralnotework.html">My Second Brain</a></li>
       </ul>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu" role="navigation">
+    <a href="/blog.html" onclick="closeMobileMenu()">Blog</a>
+    <a href="/bookshelf.html" onclick="closeMobileMenu()">Books &amp; Reading</a>
+    <a href="/johnnysmusiclab.html" onclick="closeMobileMenu()">Music Lab</a>
+    <a href="/Blogs/Design/photography-lab.html" class="active" onclick="closeMobileMenu()">Photography</a>
+    <a href="/genai-lab.html" onclick="closeMobileMenu()">GenAI Lab</a>
+    <a href="/neuralnotework.html" onclick="closeMobileMenu()">My Second Brain</a>
+  </div>
 
   <main class="page">
 
@@ -1398,4 +1461,26 @@
     });
 
     load(false);
-  </script></body></html>
+  </script>
+  <script>
+    /* ── Mobile menu toggle (same as blog.html) ── */
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobileMenu');
+
+    function toggleMobileMenu() {
+      var open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'Open menu');
+    }
+
+    hamburger.addEventListener('click', toggleMobileMenu);
+  </script>
+</body></html>

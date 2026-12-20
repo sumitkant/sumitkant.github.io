@@ -8016,6 +8016,37 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20261220180000000" modified="20261220180000000" module-type="startup" title="$:/_site/startup/no-initial-scroll.js" type="application/javascript">
+<pre>/*\
+title: $:/_site/startup/no-initial-scroll.js
+type: application/javascript
+module-type: startup
+
+Opening the wiki shows the page header (Neural Notework) instead of jumping down to the first tiddler.
+Only the automatic scroll in the first moments after loading is skipped, and only when the URL names no tiddler;
+clicking links scrolls as usual.
+\*/
+(function(){
+&quot;use strict&quot;;
+exports.name = &quot;sk-no-initial-scroll&quot;;
+exports.platforms = [&quot;browser&quot;];
+exports.after = [&quot;rootwidget&quot;];
+exports.before = [&quot;render&quot;];
+exports.synchronous = true;
+exports.startup = function() {
+	if(window.location.hash &amp;&amp; window.location.hash.length &gt; 1) { return; }
+	if(&quot;scrollRestoration&quot; in window.history) { window.history.scrollRestoration = &quot;manual&quot;; }
+	var ps = $tw.pageScroller, original = ps.scrollIntoView, until = Date.now() + 2000;
+	ps.scrollIntoView = function() {
+		if(Date.now() &lt; until) { return; }
+		ps.scrollIntoView = original;
+		return original.apply(this, arguments);
+	};
+	window.scrollTo(0, 0);
+};
+})();
+</pre>
+</div>
 <div created="20261220120000000" modified="20261220120000000" tags="$:/tags/RawMarkup" title="$:/_site/fonts" type="text/plain">
 <pre>&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
 &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
@@ -8325,11 +8356,116 @@ html body.tc-body .tc-tiddler-frame table tr.evenRow,
 html body.tc-body .tc-tiddler-frame table tr.oddRow,
 html body.tc-body .tc-tiddler-frame table th,
 html body.tc-body .tc-tiddler-frame table td { background: transparent !important }
+
+/* sidebar card: icons start level with the » button (kept clear of it) instead of below it */
+@media (min-width: 960px) {
+  html body.tc-body .tc-sidebar-scrollable { padding-top: 18px }
+  html body.tc-body .tc-sidebar-scrollable .tc-sidebar-header &gt; .tc-reveal &gt; .tc-reveal:first-child &gt; p:first-child { margin-top: 0; padding-right: 34px }
+}
+/* scrollbars inside the rounded cards stop short of the rounded corners */
+html body.tc-body .tc-sidebar-scrollable::-webkit-scrollbar-track,
+html body.tc-body .sq-story-rivertwo-scrollable::-webkit-scrollbar-track { margin: 22px 0 }
+
+/* ── burger menu on phones (same as blog.html: links hidden below 700px) ── */
+.sk-burger-wrap { display: none }
+html body.tc-body button.sk-burger {
+  display: flex; flex-direction: column; justify-content: center; gap: 5px;
+  width: 40px; height: 40px; padding: 8px; margin: 0;
+  background: none; border: none; box-shadow: none; cursor: pointer;
+}
+html body.tc-body button.sk-burger span {
+  display: block; width: 22px; height: 2px; border-radius: 2px; background: var(--sk-text);
+  transition: transform .25s ease, opacity .25s ease;
+}
+html body.tc-body button.sk-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg) }
+html body.tc-body button.sk-burger.open span:nth-child(2) { opacity: 0 }
+html body.tc-body button.sk-burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg) }
+.sk-mobile-menu {
+  position: fixed; top: var(--sk-nav-h); left: 0; right: 0; z-index: 1299;
+  display: flex; flex-direction: column; padding: 8px 1.5rem 16px;
+  background: rgba(242, 239, 233, .94);
+  -webkit-backdrop-filter: blur(20px) saturate(150%); backdrop-filter: blur(20px) saturate(150%);
+  border-bottom: 1px solid var(--sk-border); box-shadow: 0 12px 24px rgba(0, 0, 0, .08);
+  font-family: var(--sk-font);
+  transform: translateY(-110%); visibility: hidden;
+  transition: transform .3s cubic-bezier(.16, 1, .3, 1), visibility 0s linear .3s;
+}
+html body.tc-body:has(button.sk-burger.open) .sk-mobile-menu {
+  transform: translateY(0); visibility: visible; transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+}
+html body.tc-body .sk-mobile-menu a {
+  font-size: 15px; font-weight: 600; color: var(--sk-text-2); text-decoration: none;
+  padding: 14px 0; border-bottom: 1px solid var(--sk-border); background: none;
+}
+html body.tc-body .sk-mobile-menu a:last-child { border-bottom: none }
+html body.tc-body .sk-mobile-menu a:hover, html body.tc-body .sk-mobile-menu a.sk-active { color: var(--sk-text) }
+html body.tc-body .sk-mobile-menu a::before { content: none; display: none }
+@media (max-width: 700px) {
+  html body.tc-body .sk-nav-links { display: none }
+  .sk-burger-wrap { display: block; margin-left: auto }
+  /* the reveal for the state not in use stays in the DOM as an empty span */
+  .sk-burger-wrap:empty { display: none }
+}
+@media (min-width: 701px) { .sk-mobile-menu { display: none } }
+@media print { .sk-mobile-menu, .sk-burger-wrap { display: none } }
+
+/* ── phones and narrow windows: no empty space above the sidebar card ── */
+@media (max-width: 959px) {
+  :root { --sk-hero-h: 150px }
+  html body.tc-body .sk-hero { padding-top: 28px }
+  html body.tc-body .tc-sidebar-scrollable .tc-sidebar-header { margin-top: 0; padding-top: 0 }
+  html body.tc-body .tc-sidebar-scrollable .tc-sidebar-header &gt; .tc-reveal &gt; .tc-reveal:first-child &gt; p:first-child { margin-top: 0 }
+}
+
+/* ── sidebar hidden (» button): hide the empty card too, and let the tiddlers use the room ── */
+html body.tc-body .tc-sidebar-scrollable:has(&gt; div &gt; .tc-sidebar-header &gt; .tc-reveal[hidden]) { display: none !important }
+@media (min-width: 960px) {
+  /* keep a column on the right for the round show-sidebar button */
+  html body.tc-body:has(.tc-sidebar-header &gt; .tc-reveal[hidden]) .tc-story-river:not(.sq-story-rivertwo) { padding-right: calc(2rem + 60px) }
+}
+@media (max-width: 959px) {
+  /* on phones the sidebar card held the space under the header; without it the story starts there */
+  html body.tc-body:has(.tc-sidebar-header &gt; .tc-reveal[hidden]) .tc-story-river { padding-top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 12px) }
+}
+
+/* ── show/hide sidebar button: thin line chevrons in a circle ── */
+html body.tc-body .tc-topbar-right button {
+  width: 34px; height: 34px; padding: 0; margin: 0;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(0, 0, 0, .16); border-radius: 50%;
+  background: rgba(255, 255, 255, .45) center / 18px 18px no-repeat;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  transition: border-color .15s, background-color .15s;
+}
+html body.tc-body .tc-topbar-right button:hover { border-color: var(--sk-accent); background-color: rgba(255, 255, 255, .75) }
+html body.tc-body .tc-topbar-right button svg { display: none }
+html body.tc-body .tc-topbar-right button:has(.tc-image-chevron-right) {
+  background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b65' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7l5 5-5 5M13 7l5 5-5 5'/%3E%3C/svg%3E&quot;);
+}
+html body.tc-body .tc-topbar-right button:has(.tc-image-chevron-left) {
+  background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b65' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 7l-5 5 5 5M18 7l-5 5 5 5'/%3E%3C/svg%3E&quot;);
+}
+
+/* narrow screens: the round sidebar button sits on the &quot;Second Brain&quot; line, at the content's right edge
+   (header padding 28px + half the 18px label line - half the 34px button = 20px below the nav) */
+@media (max-width: 959px) {
+  html body.tc-body .tc-topbar-right { top: calc(var(--sk-nav-h) + 20px); right: 12px }
+}
+
+/* narrow screens: the sidebar card ends at 75% of the screen height and scrolls inside,
+   so the first tiddler shows below it without scrolling past the whole sidebar */
+@media (max-width: 959px) {
+  html body.tc-body .tc-sidebar-scrollable {
+    max-height: max(260px, calc(75vh - var(--sk-nav-h) - var(--sk-hero-h) - 12px));
+    max-height: max(260px, calc(75svh - var(--sk-nav-h) - var(--sk-hero-h) - 12px));
+    overflow-y: auto !important; box-sizing: border-box;
+  }
+}
 </pre>
 </div>
 <div created="20261220120000000" list-before="" modified="20261220120000000" tags="$:/tags/PageTemplate" title="$:/_site/ui/SiteNav" type="text/vnd.tiddlywiki">
 <pre>\rules except wikilink
-&lt;nav class=&quot;sk-site-nav&quot; aria-label=&quot;Site&quot;&gt;
+&lt;nav class=&quot;sk-site-nav tc-adjust-top-of-scroll&quot; aria-label=&quot;Site&quot;&gt;
 &lt;div class=&quot;sk-nav-inner&quot;&gt;
 &lt;a href=&quot;https://sumitkant.github.io/&quot; class=&quot;sk-nav-logo&quot; aria-label=&quot;Sumit Kant home&quot;&gt;&lt;img src=&quot;images/Main_Logo.svg&quot; alt=&quot;Sumit Kant&quot; height=&quot;60&quot;/&gt;&lt;/a&gt;
 &lt;ul class=&quot;sk-nav-links&quot;&gt;
@@ -8340,8 +8476,22 @@ html body.tc-body .tc-tiddler-frame table td { background: transparent !importan
 &lt;li&gt;&lt;a href=&quot;genai-lab.html&quot;&gt;GenAI Lab&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href=&quot;neuralnotework.html&quot; class=&quot;sk-active&quot;&gt;My Second Brain&lt;/a&gt;&lt;/li&gt;
 &lt;/ul&gt;
+&lt;$reveal type=&quot;nomatch&quot; state=&quot;$:/temp/sk/menu&quot; text=&quot;open&quot; tag=&quot;span&quot; class=&quot;sk-burger-wrap&quot;&gt;
+&lt;$button set=&quot;$:/temp/sk/menu&quot; setTo=&quot;open&quot; class=&quot;sk-burger&quot; tooltip=&quot;Open menu&quot; aria-label=&quot;Open menu&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/$button&gt;
+&lt;/$reveal&gt;
+&lt;$reveal type=&quot;match&quot; state=&quot;$:/temp/sk/menu&quot; text=&quot;open&quot; tag=&quot;span&quot; class=&quot;sk-burger-wrap&quot;&gt;
+&lt;$button set=&quot;$:/temp/sk/menu&quot; setTo=&quot;&quot; class=&quot;sk-burger open&quot; tooltip=&quot;Close menu&quot; aria-label=&quot;Close menu&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/$button&gt;
+&lt;/$reveal&gt;
 &lt;/div&gt;
 &lt;/nav&gt;
+&lt;div class=&quot;sk-mobile-menu&quot; role=&quot;navigation&quot; aria-label=&quot;Site menu&quot;&gt;
+&lt;a href=&quot;blog.html&quot;&gt;Blog&lt;/a&gt;
+&lt;a href=&quot;bookshelf.html&quot;&gt;Books &amp;amp; Reading&lt;/a&gt;
+&lt;a href=&quot;johnnysmusiclab.html&quot;&gt;Music Lab&lt;/a&gt;
+&lt;a href=&quot;Blogs/Design/photography-lab.html&quot;&gt;Photography&lt;/a&gt;
+&lt;a href=&quot;genai-lab.html&quot;&gt;GenAI Lab&lt;/a&gt;
+&lt;a href=&quot;neuralnotework.html&quot; class=&quot;sk-active&quot;&gt;My Second Brain&lt;/a&gt;
+&lt;/div&gt;
 &lt;header class=&quot;sk-hero&quot;&gt;
 &lt;p class=&quot;sk-hero-eyebrow&quot;&gt;Second Brain&lt;/p&gt;
 &lt;h1 class=&quot;sk-hero-title&quot;&gt;Neural &lt;strong&gt;Notework&lt;/strong&gt;&lt;/h1&gt;
