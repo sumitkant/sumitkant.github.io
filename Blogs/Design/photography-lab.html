@@ -3,7 +3,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Unsplash Photo Metrics</title>
+  <title>The Photography Lab</title>
+  <meta name="description" content="Flowers up close, gardens, open skies and architecture, shared freely on Unsplash and tracked here photo by photo.">
+  <link rel="canonical" href="https://sumitkant.github.io/Blogs/Design/photography-lab.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sumit Kant">
+  <meta property="og:url" content="https://sumitkant.github.io/Blogs/Design/photography-lab.html">
+  <meta property="og:title" content="The Photography Lab">
+  <meta property="og:description" content="Flowers up close, gardens, open skies and architecture, shared freely on Unsplash and tracked here photo by photo.">
+  <meta property="og:image" content="https://sumitkant.github.io/images/Blogs/PhotographyLab/photography-lab-og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Macro close-up of a magenta flower's centre, its curled petals dotted with water droplets">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Photography Lab">
+  <meta name="twitter:description" content="Flowers up close, gardens, open skies and architecture, shared freely on Unsplash and tracked here photo by photo.">
+  <meta name="twitter:image" content="https://sumitkant.github.io/images/Blogs/PhotographyLab/photography-lab-og.jpg">
+  <meta name="twitter:image:alt" content="Macro close-up of a magenta flower's centre, its curled petals dotted with water droplets">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&amp;family=Google+Sans+Flex:opsz,wght@6..144,1..1000&amp;family=Fira+Code:wght@300..700&amp;display=swap" rel="stylesheet">
@@ -968,6 +985,7 @@
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     const r2 = x => Math.round(x * 100) / 100;
+    const pct = x => Math.round(x) + "%";   // percentages are shown as whole numbers (14.66 -> 15%)
     const full = n => n.toLocaleString("en-US");
     const rate1 = n => n >= 100 ? full(Math.round(n)) : full(Math.round(n * 10) / 10);
     const compact = n => new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
@@ -1125,7 +1143,7 @@
         <div><span>Photos uploaded</span><span>${m.photos}</span></div>
         <div><span>Views</span><span>${full(m.views)}</span></div>
         <div><span>Downloads</span><span>${full(m.downloads)}</span></div>
-        <div><span>Download rate</span><span>${m.rate}%</span></div>
+        <div><span>Download rate</span><span>${pct(m.rate)}</span></div>
         <div><span>Median views / day</span><span>${rate1(m.medVpd)}</span></div>
         ${m.best ? `<p>Best: ${esc(m.best.title)}</p>` : ""}`;
       tip.hidden = false;
@@ -1157,13 +1175,13 @@
       $("kPhotos").textContent = full(rows.length);
       $("kViews").textContent = compact(tv);
       $("kDl").textContent = compact(td);
-      $("kRate").textContent = (tv ? r2(100 * td / tv) : 0) + "%";
+      $("kRate").textContent = pct(tv ? 100 * td / tv : 0);
 
       // 01 · overview: the leader on views, downloads and download rate
       $("trio").innerHTML = [
         [byViews[0], "Top viewed", r => full(r.views), "views", r => `${full(r.downloads)} downloads · ${rate1(r.vpd)} views / day`],
-        [byDl[0], "Top downloaded", r => full(r.downloads), "downloads", r => `${full(r.views)} views · ${r.rate}% download rate`],
-        [byRate[0], "Highest download rate", r => r.rate + "%", "of views", r => `${full(r.downloads)} downloads from ${full(r.views)} views`],
+        [byDl[0], "Top downloaded", r => full(r.downloads), "downloads", r => `${full(r.views)} views · ${pct(r.rate)} download rate`],
+        [byRate[0], "Highest download rate", r => pct(r.rate), "of views", r => `${full(r.downloads)} downloads from ${full(r.views)} views`],
       ].map(([r, label, big, unit, sub]) => r ? `<a class="tile" href="${esc(r.url)}" target="_blank" rel="noopener">
           ${photoImg(r, 800)}
           <div class="top"><span class="chip">${label}</span></div>
@@ -1172,7 +1190,7 @@
 
       // 03 · most viewed
       board("heroViews", "tilesViews", byViews.slice(0, 5), "Top photo views", r => full(r.views), "views",
-        r => [`${full(r.downloads)} downloads`, `${r.rate}% download rate`, `${rate1(r.vpd)} views / day`, niceDate(r.uploaded)],
+        r => [`${full(r.downloads)} downloads`, `${pct(r.rate)} download rate`, `${rate1(r.vpd)} views / day`, niceDate(r.uploaded)],
         r => compact(r.views), r => `views · ${compact(r.downloads)} downloads`);
 
       // 04 · gaining traction: views per day online
@@ -1210,18 +1228,18 @@
       // 05 · highest download rate
       const rt5 = byRate.slice(0, 5), rateOf = g => { const v = g.reduce((s, r) => s + r.views, 0); return v ? r2(100 * g.reduce((s, r) => s + r.downloads, 0) / v) : 0; };
       $("rateHint").textContent = "The five photos with the most downloads per view" + (floored ? `, among photos with at least ${RATE_MIN_VIEWS} views.` : ".");
-      board("heroRt", "tilesRt", rt5, "Highest download rate", r => r.rate + "%", "of views",
+      board("heroRt", "tilesRt", rt5, "Highest download rate", r => pct(r.rate), "of views",
         r => [`${full(r.downloads)} downloads`, `${full(r.views)} views`, `${rate1(r.vpd)} views / day`, niceDate(r.uploaded)],
-        r => r.rate + "%", r => `${compact(r.downloads)} downloads · ${compact(r.views)} views`);
-      $("kRtTop").textContent = rt5[0] ? rt5[0].rate + "%" : "–";
-      $("kRt5").textContent = rateOf(rt5) + "%";
-      $("kRtAll").textContent = rateOf(rows) + "%";
-      $("kRtMed").textContent = (ratePool.length ? r2(median(ratePool.map(r => r.rate))) : 0) + "%";
+        r => pct(r.rate), r => `${compact(r.downloads)} downloads · ${compact(r.views)} views`);
+      $("kRtTop").textContent = rt5[0] ? pct(rt5[0].rate) : "–";
+      $("kRt5").textContent = pct(rateOf(rt5));
+      $("kRtAll").textContent = pct(rateOf(rows));
+      $("kRtMed").textContent = pct(ratePool.length ? median(ratePool.map(r => r.rate)) : 0);
       const rm = pool.reduce((a, b) => (b.rate > a.rate ? b : a), pool[0]);
       if (rm) {
         $("rtMonth").textContent = niceMonth(rm.month);
         $("rtMonthN").textContent = rm.photos;
-        $("rtMonthNote").textContent = `Its photos were downloaded on ${rm.rate}% of views, the highest of any upload month.`;
+        $("rtMonthNote").textContent = `Its photos were downloaded on ${pct(rm.rate)} of views, the highest of any upload month.`;
       }
 
       // by upload month
@@ -1229,7 +1247,7 @@
       $("months").innerHTML = `<div class="scroll"><table><tr><th>Upload month</th><th class="num">Photos</th><th class="num">Views</th><th class="num">Downloads</th><th class="num">Median views / day</th><th class="num">Download rate</th><th>Best photo</th></tr>` +
         months.map(m => `<tr><td>${niceMonth(m.month)}</td><td class="num">${m.photos}</td>
           <td class="num">${full(m.views)}<div class="bar" style="width:${Math.round(100 * m.views / topV)}%"></div></td>
-          <td class="num">${full(m.downloads)}</td><td class="num">${full(m.medVpd)}</td><td class="num">${m.rate}%</td>
+          <td class="num">${full(m.downloads)}</td><td class="num">${full(m.medVpd)}</td><td class="num">${pct(m.rate)}</td>
           <td><a href="${esc(m.best.url)}" target="_blank" rel="noopener">${esc(m.best.title)}</a></td></tr>`).join("") + "</table></div>";
 
       $("setupPanel").hidden = true;
@@ -1309,7 +1327,7 @@
       openId = r.id;
       $("lbImg").src = img(r, 1800);
       $("lbImg").alt = r.title;
-      $("lbStats").innerHTML = [["Views", full(r.views)], ["Downloads", full(r.downloads)], ["Download rate", r.rate + "%"],
+      $("lbStats").innerHTML = [["Views", full(r.views)], ["Downloads", full(r.downloads)], ["Download rate", pct(r.rate)],
         ["Views / day", rate1(r.vpd)], ["Likes", full(r.likes)], ["Days online", full(r.days)], ["Uploaded", niceDate(r.uploaded)]]
         .map(([k, v]) => `<div class="lb-stat"><b>${v}</b><span>${k}</span></div>`).join("");
       $("lbTitle").textContent = r.title;

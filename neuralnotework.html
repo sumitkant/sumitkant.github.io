@@ -51,6 +51,9 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE." />
 <!--~~ This is a Tiddlywiki file. The points of interest in the file are marked with this pattern ~~-->
 
 <!--~~ Raw markup ~~-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,800&display=swap" rel="stylesheet" />
 
 
 
@@ -8013,6 +8016,445 @@ Error message and password prompt
 <!--~~ Ordinary tiddlers ~~-->
 
 <div id="storeArea" style="display:none;">
+<div created="20261220120000000" modified="20261220120000000" tags="$:/tags/RawMarkup" title="$:/_site/fonts" type="text/plain">
+<pre>&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+&lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+&lt;link href=&quot;https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,800&amp;amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;</pre>
+</div>
+<div created="20261220120000000" modified="20261220120000000" tags="$:/tags/Stylesheet" title="$:/_site/styles/blog-look" type="text/css">
+<pre>/* Site look: makes the wiki match the blog (blog.html). Remove this tiddler to undo the styling. */
+:root {
+  --sk-bg: #f2efe9;
+  --sk-border: rgba(0, 0, 0, 0.08);
+  --sk-text: #1a1a18;
+  --sk-text-2: #6b6b65;
+  --sk-accent: #c85c2a;
+  --sk-nav-h: 72px;
+  --sk-content-w: 1240px;
+  --sk-font: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* ── site nav (same as the blog) ── */
+.sk-site-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1300;
+  height: var(--sk-nav-h);
+  background: rgba(242, 239, 233, 0.92);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--sk-border);
+  font-family: var(--sk-font);
+}
+.sk-nav-inner {
+  max-width: var(--sk-content-w); height: 100%; margin: 0 auto; padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+}
+.sk-nav-logo { display: flex; align-items: center; flex-shrink: 0 }
+.sk-nav-logo img { display: block; height: 60px; width: auto }
+.sk-nav-links { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0 }
+.sk-nav-links li { margin: 0 }
+html body.tc-body .sk-nav-links a {
+  font-size: 13.5px; color: var(--sk-text-2); text-decoration: none; white-space: nowrap;
+  background: none; transition: color .15s;
+}
+html body.tc-body .sk-nav-links a:hover,
+html body.tc-body .sk-nav-links a.sk-active { color: var(--sk-text) }
+html body.tc-body .sk-nav-links a.sk-active { font-weight: 500 }
+
+/* keep the wiki's own top-corner buttons below the nav */
+html body.tc-body .tc-topbar-left,
+html body.tc-body .tc-topbar-right { top: calc(var(--sk-nav-h) + 5px) }
+/* the wiki wraps the nav in a paragraph, and leaves an empty one at the end of the page; keep both from adding space */
+html body.tc-body p:has(&gt; .sk-site-nav), html body.tc-body .tc-dropzone &gt; p { margin: 0 }
+.tc-tiddler-title.tc-sticky, .tc-sticky { top: var(--sk-nav-h) }
+
+@media (max-width: 960px) {
+  .sk-nav-inner { padding: 0 1rem; gap: 12px }
+  .sk-nav-logo img { height: 44px }
+  .sk-nav-links { gap: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding: 8px 0 }
+  .sk-nav-links::-webkit-scrollbar { display: none }
+}
+@media print { .sk-site-nav { display: none } }
+
+/* ── typography: blog font everywhere except code ── */
+html body.tc-body,
+html body.tc-body button,
+html body.tc-body input,
+html body.tc-body select,
+html body.tc-body .serif,
+html body.tc-body .serif a.tc-tiddlylink-external,
+html body.tc-body .lightgraybk,
+html body.tc-body blockquote.tc-big-quote { font-family: var(--sk-font) }
+html body.tc-body h1, html body.tc-body h2, html body.tc-body h3,
+html body.tc-body h4, html body.tc-body h5, html body.tc-body h6 { font-weight: 700; letter-spacing: -0.01em; color: var(--sk-text) }
+html body.tc-body .tc-titlebar, html body.tc-body .tc-site-title { font-weight: 800; letter-spacing: -0.02em }
+html body.tc-body .tc-site-subtitle { color: var(--sk-text-2) }
+
+/* ── tiddlers as blog cards ── */
+html body.tc-body .tc-tiddler-frame {
+  border: 1px solid var(--sk-border);
+  border-radius: 18px;
+}
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body a.tc-tiddlylink { text-decoration: none }
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body a.tc-tiddlylink:hover { text-decoration: underline }
+html body.tc-body .tc-tag-label { border-radius: 999px; font-weight: 500 }
+
+
+/* ── page width: same 1240px as the blog and Photography Lab ── */
+@media (min-width: 960px) {
+  html body.tc-body .tc-page-container { max-width: var(--sk-content-w); margin: 0 auto; }
+  /* fixed elements are placed against the window, so move them in by the side margin
+     (for fixed elements, 100% here is the window width without the scrollbar) */
+  html body.tc-body .tc-sidebar-scrollable { right: max(0px, calc((100% - var(--sk-content-w)) / 2)); }
+  html body.tc-body .tc-topbar-left { left: calc(max(0px, calc((100% - var(--sk-content-w)) / 2)) + 29px); }
+  html body.tc-body .tc-topbar-right { right: calc(max(0px, calc((100% - var(--sk-content-w)) / 2)) + 29px); }
+  /* second story column (Stories plugin) sizes itself from the window; cap it to half of (page - sidebar), less the 42px gap before it */
+  html body.tc-body .sq-story-rivertwo-scrollable { max-width: calc((var(--sk-content-w) - 300px) / 2 - 42px); }
+}
+
+
+/* ── glass: translucent frosted panels over soft colour glows (light version of the Photography Lab look) ── */
+:root {
+  --sk-glass: rgba(255, 255, 255, .52);
+  --sk-glass-strong: rgba(255, 255, 255, .62);
+  --sk-glass-rule: rgba(255, 255, 255, .78);
+  --sk-glass-blur: blur(20px) saturate(150%);
+  --sk-glass-edge: inset 0 1px 0 rgba(255, 255, 255, .9), 0 1px 2px rgba(60, 40, 20, .04), 0 16px 44px rgba(60, 40, 20, .09);
+  --sk-radius: 24px;
+  --sk-gutter: max(0px, calc((100% - var(--sk-content-w)) / 2));
+}
+/* the glows the glass blurs */
+html body.tc-body::before {
+  content: &quot;&quot;; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(44rem 44rem at 8% 4%, rgba(255, 186, 90, .34), transparent 62%),
+    radial-gradient(40rem 40rem at 94% 22%, rgba(200, 92, 42, .20), transparent 62%),
+    radial-gradient(48rem 48rem at 24% 80%, rgba(120, 150, 255, .20), transparent 62%),
+    radial-gradient(38rem 38rem at 86% 96%, rgba(190, 120, 255, .16), transparent 62%),
+    #f2efe9;
+}
+.sk-site-nav { background: rgba(246, 243, 238, .55); -webkit-backdrop-filter: var(--sk-glass-blur); backdrop-filter: var(--sk-glass-blur); border-bottom-color: rgba(255, 255, 255, .6) }
+
+/* tiddlers */
+html body.tc-body .tc-tiddler-frame {
+  background: var(--sk-glass);
+  border: 1px solid var(--sk-glass-rule);
+  border-radius: var(--sk-radius);
+  box-shadow: var(--sk-glass-edge);
+  -webkit-backdrop-filter: var(--sk-glass-blur); backdrop-filter: var(--sk-glass-blur);
+}
+html body.tc-body .tc-tiddler-frame.tc-tiddler-edit-frame { background: var(--sk-glass-strong) }
+html body.tc-body .tc-tiddler-info { background: rgba(255, 255, 255, .35); border-color: var(--sk-glass-rule) }
+html body.tc-body .tc-tiddler-frame pre, html body.tc-body .tc-tiddler-frame code { background-color: rgba(255, 255, 255, .55) }
+html body.tc-body .tc-tiddler-frame table { background: rgba(255, 255, 255, .35) }
+
+/* sidebar: one rounded glass card */
+html body.tc-body .tc-sidebar-scrollable {
+  background: var(--sk-glass);
+  border: 1px solid var(--sk-glass-rule);
+  border-radius: var(--sk-radius);
+  box-shadow: var(--sk-glass-edge);
+  -webkit-backdrop-filter: var(--sk-glass-blur); backdrop-filter: var(--sk-glass-blur);
+  box-sizing: border-box;
+  padding: 20px 20px 24px;
+  margin: 12px;
+}
+html body.tc-body .tc-sidebar-scrollable .tc-tab-buttons button { background: rgba(255, 255, 255, .35); border-color: rgba(0, 0, 0, .06); border-radius: 10px 10px 0 0 }
+html body.tc-body .tc-sidebar-scrollable .tc-tab-buttons button.tc-tab-selected { background: rgba(255, 255, 255, .8) }
+html body.tc-body .tc-sidebar-scrollable .tc-tab-content { background: transparent }
+html body.tc-body .tc-sidebar-scrollable input[type=&quot;search&quot;] { background: rgba(255, 255, 255, .7); border: 1px solid rgba(0, 0, 0, .1); border-radius: 999px; padding: 4px 12px }
+
+@media (min-width: 960px) {
+  /* float the card under the nav, its right edge lined up with the nav's content edge */
+  html body.tc-body .tc-sidebar-scrollable {
+    top: calc(var(--sk-nav-h) + 16px); bottom: 16px;
+    right: calc(var(--sk-gutter) + 2rem); left: auto;
+    width: calc(300px - 2rem); margin: 0;
+    padding: 52px 20px 24px;
+    overflow-x: hidden;
+  }
+  /* gap between the story cards and the sidebar card */
+  html body.tc-body .tc-story-river { padding-right: 20px }
+  /* the show/hide-sidebar button sits in the card's top corner */
+  html body.tc-body .tc-topbar-right { top: calc(var(--sk-nav-h) + 28px); right: calc(var(--sk-gutter) + 2rem + 12px) }
+  html body.tc-body .sq-story-rivertwo-scrollable { max-width: calc((var(--sk-content-w) - 300px) / 2 - 42px - 20px) }
+}
+
+
+/* the FontAwesome plugin puts a padlock before every https link; not in the site nav */
+html body.tc-body .sk-site-nav a::before { content: none; display: none }
+
+/* sidebar card: no sideways scrolling; long titles end in an ellipsis; thin translucent scrollbar */
+html body.tc-body .tc-sidebar-scrollable { overflow-x: hidden !important; scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .28) transparent }
+html body.tc-body .tc-sidebar-scrollable::-webkit-scrollbar { width: 8px; background: transparent }
+html body.tc-body .tc-sidebar-scrollable::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .28); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box }
+html body.tc-body .tc-sidebar-scrollable::-webkit-scrollbar-track { background: transparent }
+html body.tc-body .tc-sidebar-scrollable .tc-tab-content a.tc-tiddlylink,
+html body.tc-body .tc-sidebar-scrollable .tc-menu-list-item { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+
+/* ── scrollbars: thumbs only, no visible track ── */
+html, html body.tc-body * { scrollbar-width: thin; scrollbar-color: rgba(0, 0, 0, .28) transparent }
+html::-webkit-scrollbar, html body.tc-body *::-webkit-scrollbar { width: 8px; height: 8px; background: transparent }
+html::-webkit-scrollbar-track, html body.tc-body *::-webkit-scrollbar-track,
+html::-webkit-scrollbar-corner, html body.tc-body *::-webkit-scrollbar-corner { background: transparent }
+html::-webkit-scrollbar-thumb, html body.tc-body *::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .28); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box }
+
+/* ── keep tiddler content inside its card ── */
+html body.tc-body .tc-tiddler-frame { max-width: 100%; box-sizing: border-box; min-width: 0 }
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body { overflow-x: auto; overflow-wrap: break-word }
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body table { max-width: 100% }
+html body.tc-body .tc-tiddler-frame img, html body.tc-body .tc-tiddler-frame iframe, html body.tc-body .tc-tiddler-frame video { max-width: 100%; height: auto }
+html body.tc-body .tc-tiddler-frame pre { overflow-x: auto; white-space: pre }
+
+/* ── same gap under the nav for the story and the sidebar ── */
+@media (min-width: 960px) {
+  html body.tc-body .tc-story-river { padding-top: 24px }
+  /* the story view puts an empty paragraph at the top of each river; its 1em margin would push the first tiddler down */
+  html body.tc-body .tc-story-river .story-backdrop p, html body.tc-body .tc-story-river .story-frontdrop p, html body.tc-body .tc-story-river &gt; p:first-child { margin: 0 }
+  /* second story column: its frames start at the top of this fixed box, so give it the same 24px gap */
+  html body.tc-body .sq-story-rivertwo-scrollable { top: calc(var(--sk-nav-h) + 24px) }
+  html body.tc-body .tc-sidebar-scrollable { top: calc(var(--sk-nav-h) + 24px); bottom: 24px }
+  html body.tc-body .tc-topbar-right { top: calc(var(--sk-nav-h) + 36px) }
+}
+
+
+/* Chrome/Edge ignore the ::-webkit-scrollbar styles above (thumb only, no arrows) whenever
+   scrollbar-width/scrollbar-color are set, so those two apply only where ::-webkit-scrollbar isn't supported (Firefox) */
+@supports selector(::-webkit-scrollbar) {
+  html, html body.tc-body *, html body.tc-body .tc-sidebar-scrollable { scrollbar-width: auto; scrollbar-color: auto }
+  html::-webkit-scrollbar-button, html body.tc-body *::-webkit-scrollbar-button { display: none; width: 0; height: 0 }
+}
+
+
+/* tables: tighter cells and list indents so wide tables fit the card */
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body table { border-collapse: collapse }
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body td, html body.tc-body .tc-tiddler-frame .tc-tiddler-body th { padding: 4px 6px }
+html body.tc-body .tc-tiddler-frame .tc-tiddler-body td ul, html body.tc-body .tc-tiddler-frame .tc-tiddler-body td ol { padding-left: 1.2em; margin: .3em 0 }
+
+
+/* ── page header (same as the GenAI Lab hero); the tiddlers start below it ── */
+:root { --sk-hero-h: 210px }
+html body.tc-body .sk-hero {
+  position: absolute; top: var(--sk-nav-h); left: 0; right: 0; z-index: 1;
+  box-sizing: border-box; height: var(--sk-hero-h);
+  max-width: var(--sk-content-w); margin: 0 auto; padding: 3.5rem 2rem 0;
+  font-family: var(--sk-font);
+}
+html body.tc-body .sk-hero p, html body.tc-body .sk-hero h1 { margin: 0 }
+html body.tc-body .sk-hero-eyebrow {
+  font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  color: #a8a8a0; font-weight: 500; margin-bottom: 10px !important;
+}
+html body.tc-body .sk-hero-title {
+  font-size: clamp(2rem, 5vw, 3rem); font-weight: 800; line-height: 1.1;
+  letter-spacing: -.03em; color: var(--sk-text); margin-bottom: 12px !important;
+}
+html body.tc-body .sk-hero-title strong { font-weight: 800; color: var(--sk-accent) }
+html body.tc-body .sk-hero-sub { font-size: 15px; line-height: 1.7; color: var(--sk-text-2); max-width: 580px }
+html body.tc-body .tc-story-river { padding-top: calc(var(--sk-hero-h) + 24px) }
+@media (max-width: 959px) {
+  :root { --sk-hero-h: 180px }
+  html body.tc-body .sk-hero { padding: 2.5rem 1rem 0 }
+  html body.tc-body .tc-story-river { padding-top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 16px) }
+}
+@media (min-width: 960px) {
+  /* tiddlers start at the same 2rem margin as the header text and the nav logo, mirroring the sidebar's 2rem on the right */
+  html body.tc-body .tc-story-river { padding-top: calc(var(--sk-hero-h) + 24px); padding-left: 2rem }
+  /* the fixed sidebar, its corner buttons and the second story column start level with the first tiddler,
+     then slide up under the nav as the header scrolls away */
+  html body.tc-body .tc-sidebar-scrollable,
+  html body.tc-body .sq-story-rivertwo-scrollable { top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 24px) }
+  html body.tc-body .tc-topbar-right { top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 36px) }
+  @supports (animation-timeline: scroll()) {
+    html body.tc-body .tc-sidebar-scrollable,
+    html body.tc-body .sq-story-rivertwo-scrollable {
+      animation: sk-under-hero linear both; animation-timeline: scroll(root); animation-range: 0 var(--sk-hero-h);
+    }
+    html body.tc-body .tc-topbar-right {
+      animation: sk-under-hero-btn linear both; animation-timeline: scroll(root); animation-range: 0 var(--sk-hero-h);
+    }
+  }
+}
+@keyframes sk-under-hero {
+  from { top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 24px) }
+  to { top: calc(var(--sk-nav-h) + 24px) }
+}
+@keyframes sk-under-hero-btn {
+  from { top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 36px) }
+  to { top: calc(var(--sk-nav-h) + 36px) }
+}
+@media print { html body.tc-body .sk-hero { display: none } }
+
+/* the header above now shows the wiki's title and subtitle, so the sidebar doesn't repeat them */
+html body.tc-body .tc-sidebar-header .tc-site-title,
+html body.tc-body .tc-sidebar-header .tc-site-subtitle { display: none }
+
+@media (max-width: 959px) {
+  /* narrow screens stack the sidebar above the story, so the sidebar is what starts below the header */
+  html body.tc-body .tc-sidebar-scrollable { margin-top: calc(var(--sk-nav-h) + var(--sk-hero-h) + 12px) }
+  html body.tc-body .tc-story-river { padding-top: 16px }
+  /* keep that margin inside the dropzone (the header's containing block) so it can't move the header */
+  html body.tc-body .tc-dropzone { display: flow-root }
+  html body.tc-body .tc-story-river { padding-left: 12px; padding-right: 12px }
+  html body.tc-body .sk-hero { padding-left: 12px; padding-right: 12px }
+}
+
+/* two story columns: equal widths, 20px gaps, left edge on the header text, right edge 20px before the sidebar.
+   Frame area = page width - 2rem margin - 300px sidebar - 20px gap; split in two with a 20px gap.
+   The Stories plugin only shows the second column above its 1100px breakpoint. */
+@media (min-width: 1101px) {
+  html body.tc-body:has(.sq-story-rivertwo .tc-tiddler-frame) .tc-story-river:not(.sq-story-rivertwo) {
+    box-sizing: border-box; width: calc((min(100%, var(--sk-content-w)) - 372px) / 2 + 52px) !important;
+  }
+  html body.tc-body .sq-story-rivertwo-scrollable {
+    left: calc(max(0px, (100% - var(--sk-content-w)) / 2) + 32px + (min(100%, var(--sk-content-w)) - 372px) / 2 + 20px) !important;
+    width: calc((min(100%, var(--sk-content-w)) - 372px) / 2) !important;
+    max-width: none !important; right: auto !important;
+  }
+  html body.tc-body .sq-story-rivertwo-scrollable .sq-story-rivertwo {
+    box-sizing: border-box; width: 100% !important; padding-left: 0 !important; padding-right: 0 !important; margin: 0 !important;
+  }
+}
+
+/* tables: transparent, so the glass card shows through (rows, header cells and inline cell colours included) */
+html body.tc-body .tc-tiddler-frame table,
+html body.tc-body .tc-tiddler-frame table thead,
+html body.tc-body .tc-tiddler-frame table tbody,
+html body.tc-body .tc-tiddler-frame table tfoot,
+html body.tc-body .tc-tiddler-frame table tr,
+html body.tc-body .tc-tiddler-frame table tr.evenRow,
+html body.tc-body .tc-tiddler-frame table tr.oddRow,
+html body.tc-body .tc-tiddler-frame table th,
+html body.tc-body .tc-tiddler-frame table td { background: transparent !important }
+</pre>
+</div>
+<div created="20261220120000000" list-before="" modified="20261220120000000" tags="$:/tags/PageTemplate" title="$:/_site/ui/SiteNav" type="text/vnd.tiddlywiki">
+<pre>\rules except wikilink
+&lt;nav class=&quot;sk-site-nav&quot; aria-label=&quot;Site&quot;&gt;
+&lt;div class=&quot;sk-nav-inner&quot;&gt;
+&lt;a href=&quot;https://sumitkant.github.io/&quot; class=&quot;sk-nav-logo&quot; aria-label=&quot;Sumit Kant home&quot;&gt;&lt;img src=&quot;images/Main_Logo.svg&quot; alt=&quot;Sumit Kant&quot; height=&quot;60&quot;/&gt;&lt;/a&gt;
+&lt;ul class=&quot;sk-nav-links&quot;&gt;
+&lt;li&gt;&lt;a href=&quot;blog.html&quot;&gt;Blog&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;bookshelf.html&quot;&gt;Books &amp;amp; Reading&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;johnnysmusiclab.html&quot;&gt;Music Lab&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;Blogs/Design/photography-lab.html&quot;&gt;Photography&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;genai-lab.html&quot;&gt;GenAI Lab&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;&lt;a href=&quot;neuralnotework.html&quot; class=&quot;sk-active&quot;&gt;My Second Brain&lt;/a&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/div&gt;
+&lt;/nav&gt;
+&lt;header class=&quot;sk-hero&quot;&gt;
+&lt;p class=&quot;sk-hero-eyebrow&quot;&gt;Second Brain&lt;/p&gt;
+&lt;h1 class=&quot;sk-hero-title&quot;&gt;Neural &lt;strong&gt;Notework&lt;/strong&gt;&lt;/h1&gt;
+&lt;p class=&quot;sk-hero-sub&quot;&gt;{{$:/SiteSubtitle}}&lt;/p&gt;
+&lt;/header&gt;</pre>
+</div>
+<div created="20261220120000000" description="Matches the blog: warm paper background, orange accent" modified="20261220120000000" name="Sumit Blog" tags="$:/tags/Palette" title="$:/palettes/SumitBlog" type="application/x-tiddler-dictionary">
+<pre>alert-background: #ffe476
+alert-border: #b99e2f
+alert-highlight: #881122
+alert-muted-foreground: #b99e2f
+background: #ffffff
+blockquote-bar: &lt;&lt;colour muted-foreground&gt;&gt;
+button-background: 
+button-foreground: 
+button-border: 
+code-background: #f7f5f1
+code-border: #ece7df
+code-foreground: #b4471c
+dirty-indicator: #ff0000
+download-background: #01c7fc
+download-foreground: &lt;&lt;colour background&gt;&gt;
+dragger-background: &lt;&lt;colour foreground&gt;&gt;
+dragger-foreground: &lt;&lt;colour background&gt;&gt;
+dropdown-background: &lt;&lt;colour background&gt;&gt;
+dropdown-border: &lt;&lt;colour muted-foreground&gt;&gt;
+dropdown-tab-background-selected: #fff
+dropdown-tab-background: #ececec
+dropzone-background: rgba(0,200,0,0.7)
+external-link-background-hover: inherit
+external-link-background-visited: inherit
+external-link-background: inherit
+external-link-foreground-hover: #a3461c
+external-link-foreground-visited: #a3461c
+foreground: #1a1a18
+message-background: #ecf2ff
+message-border: #cfd6e6
+message-foreground: #547599
+modal-backdrop: &lt;&lt;colour foreground&gt;&gt;
+modal-background: &lt;&lt;colour background&gt;&gt;
+modal-border: #999999
+modal-footer-background: #f5f5f5
+modal-footer-border: #dddddd
+modal-header-border: #eeeeee
+muted-foreground: #a8a8a0
+notification-background: #ffffdd
+notification-border: #999999
+page-background: #f2efe9
+pre-background: #f7f5f1
+pre-border: #ece7df
+primary: #c85c2a
+select-tag-background: 
+select-tag-foreground: 
+sidebar-button-foreground: &lt;&lt;colour foreground&gt;&gt;
+sidebar-controls-foreground-hover: #000000
+sidebar-controls-foreground: #ccc
+sidebar-foreground-shadow: rgba(255,255,255, 0.8)
+sidebar-foreground: #6b6b65
+sidebar-muted-foreground-hover: #444444
+sidebar-muted-foreground: #a8a8a0
+sidebar-tab-background-selected: #f2efe9
+sidebar-tab-background: &lt;&lt;colour tab-background&gt;&gt;
+sidebar-tab-border-selected: &lt;&lt;colour tab-border-selected&gt;&gt;
+sidebar-tab-border: &lt;&lt;colour tab-border&gt;&gt;
+sidebar-tab-divider: &lt;&lt;colour tab-divider&gt;&gt;
+sidebar-tab-foreground-selected: 
+sidebar-tab-foreground: &lt;&lt;colour tab-foreground&gt;&gt;
+sidebar-tiddler-link-foreground-hover: #a3461c
+sidebar-tiddler-link-foreground: #c85c2a
+site-title-foreground: &lt;&lt;colour tiddler-title-foreground&gt;&gt;
+static-alert-foreground: #aaaaaa
+tab-background-selected: #ffffff
+tab-background: #e9e4dc
+tab-border-selected: #dcd6cc
+tab-border: #dcd6cc
+tab-divider: #dcd6cc
+tab-foreground-selected: &lt;&lt;colour tab-foreground&gt;&gt;
+tab-foreground: #666666
+table-border: #dddddd
+table-footer-background: #a8a8a8
+table-header-background: #f0f0f0
+tag-background: #ece4d8
+tag-foreground: #1a1a18
+tiddler-background: &lt;&lt;colour background&gt;&gt;
+tiddler-border: rgba(0,0,0,0.08)
+tiddler-controls-foreground-hover: #888888
+tiddler-controls-foreground-selected: #444444
+tiddler-controls-foreground: #cccccc
+tiddler-editor-background: #fafafa
+tiddler-editor-border-image: #ffffff
+tiddler-editor-border: #ffffff
+tiddler-editor-fields-even: #e0e8e0
+tiddler-editor-fields-odd: #f0f4f0
+tiddler-info-background: #f8f8f8
+tiddler-info-border: #dddddd
+tiddler-info-tab-background: #e8e8e8
+tiddler-link-background: &lt;&lt;colour background&gt;&gt;
+tiddler-link-foreground: #c85c2a
+tiddler-subtitle-foreground: #6b6b65
+tiddler-title-foreground: #1a1a18
+toolbar-new-button: 
+toolbar-options-button: 
+toolbar-save-button: 
+toolbar-info-button: 
+toolbar-edit-button: 
+toolbar-close-button: 
+toolbar-delete-button: 
+toolbar-cancel-button: 
+toolbar-done-button: 
+untagged-background: #999999
+very-muted-foreground: #6b6b65
+external-link-foreground: #c85c2a</pre>
+</div>
 <div created="20210823131028682" modified="20210823131028682" title=" Connected: A Social Network Analysis Tutorial with NetworkX|">
 <pre></pre>
 </div>
@@ -18404,8 +18846,8 @@ $:/config/ViewToolbarButtons/Visibility/$(listItem)$
 button.green-link {color:#00cc00;}
 </pre>
 </div>
-<div created="20200228210954683" modified="20200617153109240" tags="stroll" title="$:/palette">
-<pre>$:/palettes/Blanca</pre>
+<div created="20200228210954683" modified="20261220120000000" tags="stroll" title="$:/palette">
+<pre>$:/palettes/SumitBlog</pre>
 </div>
 <div created="20200617153137219" description="A clean white palette to let you focus" modified="20210303031934881" name="Blanca" tags="$:/tags/Palette" title="$:/palettes/Blanca" type="application/x-tiddler-dictionary">
 <pre>alert-background: #ffe476
@@ -23814,14 +24256,14 @@ select {
 	fill: &lt;&lt;colour background&gt;&gt;;
 }</pre>
 </div>
-<div created="20200617154059533" modified="20200804122502709" title="$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize">
-<pre>14px</pre>
+<div created="20200617154059533" modified="20261220130000000" title="$:/themes/tiddlywiki/vanilla/metrics/bodyfontsize">
+<pre>13px</pre>
 </div>
 <div created="20200617163443513" modified="20200804122515751" title="$:/themes/tiddlywiki/vanilla/metrics/bodylineheight">
 <pre>20px</pre>
 </div>
-<div created="20200617154052823" modified="20200804122101065" title="$:/themes/tiddlywiki/vanilla/metrics/fontsize">
-<pre>12px</pre>
+<div created="20200617154052823" modified="20261220130000000" title="$:/themes/tiddlywiki/vanilla/metrics/fontsize">
+<pre>11px</pre>
 </div>
 <div created="20200617163501857" modified="20200804122105772" title="$:/themes/tiddlywiki/vanilla/metrics/lineheight">
 <pre>18px</pre>
@@ -23832,8 +24274,8 @@ select {
 <div bag="default" created="20200414145431457" modified="20200414145437927" revision="0" title="$:/themes/tiddlywiki/vanilla/metrics/storyleft" type="text/vnd.tiddlywiki">
 <pre>0px</pre>
 </div>
-<div bag="default" created="20200414145420217" modified="20200414145441106" revision="0" title="$:/themes/tiddlywiki/vanilla/metrics/storytop" type="text/vnd.tiddlywiki">
-<pre>0px</pre>
+<div bag="default" created="20200414145420217" modified="20261220120000000" revision="0" title="$:/themes/tiddlywiki/vanilla/metrics/storytop" type="text/vnd.tiddlywiki">
+<pre>72px</pre>
 </div>
 <div bag="default" created="20200127172539001" modified="20200704161745582" revision="0" tags="tb" title="$:/themes/tiddlywiki/vanilla/options/sidebarlayout" type="text/vnd.tiddlywiki">
 <pre>fluid-fixed</pre>
@@ -23850,8 +24292,8 @@ select {
 <div created="20200617161423877" modified="20210620033321996" title="$:/themes/tiddlywiki/vanilla/settings/editorfontfamily">
 <pre>&quot;SF Mono&quot;,Monaco,&quot;BentonSans&quot;</pre>
 </div>
-<div created="20200617160836912" modified="20210514053926330" title="$:/themes/tiddlywiki/vanilla/settings/fontfamily">
-<pre>'SF Pro Display',-apple-system, BlinkMacSystemFont, &quot;BentonSans&quot;,&quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;</pre>
+<div created="20200617160836912" modified="20261220120000000" title="$:/themes/tiddlywiki/vanilla/settings/fontfamily">
+<pre>&quot;Plus Jakarta Sans&quot;, system-ui, -apple-system, &quot;Segoe UI&quot;, Helvetica, Arial, sans-serif, &quot;Apple Color Emoji&quot;, &quot;Segoe UI Emoji&quot;, &quot;Segoe UI Symbol&quot;</pre>
 </div>
 <div bag="default" created="20200127165334843" modified="20210131115915902" revision="0" tags="stroll" title="$:/view" type="text/vnd.tiddlywiki">
 <pre>classic</pre>
