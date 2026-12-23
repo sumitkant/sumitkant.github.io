@@ -1752,6 +1752,16 @@
         text-align: center;
       }
     }
+    /* scrollbars: accent-orange thumb on a transparent track, no arrow buttons.
+       Chrome, Edge and Safari use the ::-webkit rules (setting scrollbar-color there would switch them off
+       and bring back Chrome's arrows); Firefox uses scrollbar-color. */
+    @supports not selector(::-webkit-scrollbar) {
+      html { scrollbar-color: var(--color-accent) transparent }
+    }
+    ::-webkit-scrollbar-button { display: none; width: 0; height: 0 }
+    ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent }
+    ::-webkit-scrollbar-thumb { background: var(--color-accent); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box }
   </style>
 </head>
 
