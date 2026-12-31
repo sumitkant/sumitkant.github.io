@@ -1798,7 +1798,7 @@
       position: sticky;
       top: 0;
       height: 100vh;
-      height: 100dvh;
+      height: 100svh;
       overflow: hidden;
       background: var(--color-bg);
     }
@@ -2024,12 +2024,12 @@
     }
 
     .drive-hero .hero-name {
-      font-size: min(var(--text-hero), 15dvh);
+      font-size: min(var(--text-hero), 15svh);
     }
 
     .drive-hero .hero-avatar-zone {
-      width: min(100%, 44dvh);
-      max-height: 44dvh;
+      width: min(100%, 44svh);
+      max-height: 44svh;
       aspect-ratio: 1 / 1;
       background: oklch(from var(--color-surface-2) l c h / 0.6);
     }
@@ -2098,8 +2098,8 @@
       }
 
       .drive-hero .hero-avatar-zone {
-        width: min(44vw, 19dvh);
-        max-height: 19dvh;
+        width: min(44vw, 19svh);
+        max-height: 19svh;
       }
 
       .drive-outro {
@@ -2448,6 +2448,32 @@
     /* no underline under the name */
     .hero-name .accent-word::after {
       display: none;
+    }
+
+    /* phones: keep the stage a fixed size while the browser's address bar slides away,
+       reserve the first screen before the script runs, and skip the costly glass blur */
+    .js-drive .journey-section {
+      min-height: 100vh;
+      min-height: 100svh;
+      background: var(--color-bg);
+    }
+
+    .js-drive .drive {
+      background: var(--color-text);
+    }
+
+    @media (max-width: 768px), (pointer: coarse) {
+      .drive-card {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: oklch(from var(--color-surface-2) l c h / 0.96);
+      }
+
+      .nav {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: var(--color-bg);
+      }
     }
   </style>
 </head>
@@ -4058,10 +4084,15 @@
       // ---------- scroll → position ----------
       var ctx = canvas.getContext('2d'), W = 0, H = 0, dpr = 1;
       var zTarget = 0, z = 0, active = -1, visible = true, t0 = performance.now(), running = false;
-      function resize() {
-        var r = stage.getBoundingClientRect();
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = Math.max(1, r.width); H = Math.max(1, r.height);
+      var sizeDirty = true;
+      // resizing a canvas clears it, so do it inside the frame, right before drawing, and only when the size really changed
+      function resize() { sizeDirty = true; }
+      function applySize() {
+        sizeDirty = false;
+        var r = stage.getBoundingClientRect(), w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+        var d = Math.min(window.devicePixelRatio || 1, w < 769 ? 1.5 : 2);
+        if (w === W && h === H && d === dpr) return;
+        dpr = d; W = w; H = h;
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       }
       function readScroll() {
@@ -4107,6 +4138,7 @@
       function frame(now) {
         if (!visible) { running = false; return; }
         requestAnimationFrame(frame);
+        if (sizeDirty) applySize();
         z += (zTarget - z) * 0.14; if (Math.abs(zTarget - z) < 0.0004) z = zTarget;
         updateDom();
         var t = (now - t0) / 1000, c = ctx, mobile = W < 769;
